@@ -290,12 +290,10 @@ void glDrawLastly(void) {
     
     glBindAttribLocation(shaderProgram, VERTXATTRIB_XFORM, "Position");
     glBindAttribLocation(shaderProgram, VERTXATTRIB_TXPOS, "Texcoord");
-    //glBindFragDataLocation(shaderProgram, VERTXATTRIB_COLOR, "Color");
-//    https://stackoverflow.com/questions/19064055/os-x-opengl-3-2-doesnt-include-glbindfragdatalocation
 
     initBuffer();
     
-//    initTexture();
+    initTexture();
     
     initVertexArray();
     
@@ -314,10 +312,9 @@ void glDrawLastly(void) {
     glUseProgram(shaderProgram);
     
     UniformEnvironment = glGetUniformLocation(shaderProgram, "Diffuse");
+    glUniform1i(UniformEnvironment, 0);
     
-    //uniformS = glGetUniformLocation (shaderProgram, "Color");
     uniformPos = glGetUniformLocation(shaderProgram, "Position");
-    glUniform1i(glGetUniformLocation(shaderProgram, "Diffuse"), 0);
     
     uniformTxform = glGetUniformLocation(shaderProgram, "Texform");
     glUniformMatrix2fv(uniformTxform, 1, FALSE, &textureMatrix.f[0]);
@@ -432,8 +429,6 @@ static bool initTexture(void) {
     if(self.initBlock != nil) {
         self.initBlock(self.view.frame.size);
         self.initBlock = nil;
-        
-        printf("glErr@initblock: \n", glGetError());
         assert(!glGetError());
     }
     

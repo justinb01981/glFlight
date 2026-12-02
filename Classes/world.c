@@ -1853,7 +1853,6 @@ world_update(float tc)
 //    int iF;
      // out-of-bounds
 
-
     typedef  BOOL (*FilterCallback)(WorldElem*);
     FilterCallback filters[] = {updatefilterPass1Objects, updatefilterPass2Objects, NULL};
     int i;
@@ -1863,7 +1862,7 @@ world_update(float tc)
     
     // TODO: first apply boundary enforcement, THEN iterate moving objects again and apply collision
     
-    gWorld->world_update_state.world_remove_hook = world_update_elem_removed_hook;
+//    gWorld->world_update_state.world_remove_hook = world_update_elem_removed_hook;
 
     WorldElemListNode* pListFiltHeadRetry = &gWorld->elements_moving;
 
@@ -1871,6 +1870,7 @@ world_update(float tc)
     {
         WorldElemListNode* pOOBListElem = NULL;
 
+        assert(gWorld);
         gWorld->world_update_state.ptr_objects_moving = pListFiltHeadRetry;
 
         while(gWorld->world_update_state.ptr_objects_moving->next)
@@ -1925,7 +1925,7 @@ world_update(float tc)
 
                     remove_element_from_region(pElem);
 
-                    gWorld->world_update_state.world_rgn_remove_hook = world_update_elem_removed_hook;
+//                    gWorld->world_update_state.world_rgn_remove_hook = world_update_elem_removed_hook;
 
                     if(do_sound_checks)
                     {
