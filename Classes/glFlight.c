@@ -138,8 +138,8 @@ glFlightFrameStage1(void)
 //    glEnableClientState(GL_VERTEX_ARRAY);
     glEnable(GL_DEPTH_TEST);
     
-    glClearColor(0, 1.0, 0, 1.0f);
-    bindTexture(TEXTURE_ID_BOUNDING);
+    glClearColor(0, 0.0, 0, 1.0f);
+
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     
     //glDrawFirstly();
@@ -179,6 +179,8 @@ glFlightFrameStage1(void)
         goto draw_bail;
     }
     
+    if(!gWorld) return; // doesnt happen in the debugger tho
+    
     GL_ERROR_ASSERT();  // openGL draw begins...
 
 calibrate_bail:
@@ -205,7 +207,6 @@ calibrate_bail:
     // calculate time since last pass and use that to update world physics
     //tc = 16.667/1000.0;
     tc = ((float) time_ms - (float) world_update_time_last) / 1000.0;
-
     if(tc > 1.0)
     {
         world_update_time_last = time_ms;
