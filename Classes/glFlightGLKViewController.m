@@ -471,11 +471,11 @@ CGPoint touchPointInView(UITouch* t, UIView* v)
 {
     CGPoint p;
     
-    float vw = [v bounds].size.width;
-    float vh = [v bounds].size.height;
+    float vh = [v bounds].size.width;
+    float vw = [v bounds].size.height;
     
-    p.x = ((vh - [t locationInView:v].y) / vh) * vw;
-    p.y = ([t locationInView:v].x / vw) * vh;
+    p.y = ((vh - [t locationInView:v].y) / vh) * vw;
+    p.x = ([t locationInView:v].x / vw) * vh;
     
     return p;
 }
@@ -490,9 +490,18 @@ CGPoint touchPointInView(UITouch* t, UIView* v)
         // 0,0 origin is at upper-left corner
         // if phone is held straight up/down
 
+        
+//        topleft, topright bottomright,, bottomleft:::
+//        (x = 872.91428571428571, y = 12.894736842105262)
+//        (x = 884.49523809523805, y = 404.03508771929819)
+//        /Users/justin/workspace/glFlight/Classes/cocoaGameAudio.m:212 playSound withVolume andRate: 1.000000
+//        (x = 75.276190476190507, y = 407.56578947368422)
+//        (x = 51.390476190476228, y = 15.657894736842104)
+        
         if(touch)
         {
             CGPoint pt = touchPointInView(touch, self.view);
+            
             gameInterfaceTouchIDSet((int)(long)touch);
             gameInterfaceHandleTouchBegin(pt.x, pt.y);
         }
