@@ -36,6 +36,7 @@
 
 extern int game_target_missle_id;
 extern int game_target_objective_id;
+extern GLfloat X,Y,Z, Zee;
 
 /* gl 3.2 vars */
 GLuint fragmentShader;
@@ -52,8 +53,7 @@ float viewHeight;
 DrawBackgroundData* bgData = NULL;
 DrawBoundingData* boData = NULL;
 
-gameGraphics_drawState2d drawState_2d;
-gameGraphics_drawState2d drawControls_ds;
+gameGraphics_drawState2d drawState_2d, drawControls_ds, drawText_ds;
 
 struct FrameBufInst gFrameBufSt;
 
@@ -114,43 +114,6 @@ typedef struct
     int tex_id;
 } drawSubElement;
 
-void radarDrawTextDone(void)
-{
-    glMatrixMode(GL_TEXTURE); // hack
-    glEnable(GL_BLEND);
-    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-}
-
-static void
-setupGLModelViewGl1(float scrWidth, float scrHeight)
-{
-    glMatrixMode(GL_MODELVIEW);
-    glPushMatrix();
-    glLoadIdentity();
-
-    float sw = scrWidth;
-    float sh = scrHeight;
-    /*
-     * 0,0 starts in center of view
-     * remember: matrix stack is applied in-reverse!
-     */
-
-    glOrthof(-sw/2, sw/2,
-             -sh/2, sh/2,
-             1, -1);
-
-    glScalef((sw/sh), 1, 1);
-    glScalef((sw/sh), sh/sw, 1);
-    glRotatef(90, 0, 0, 1);
-    glTranslatef(-sw/2, -sh/2, 0);
-
-    //glScalef(sw/sh, 1, 1);
-    //glTranslatef(sw, 0, 0);
-    //glRotatef(90, 0, 0, 1);
-}
-
-extern GLfloat X,Y,Z, Zee;
-
 static void
 setupGLModelView(float scrWidth, float scrHeight)
 {
@@ -201,7 +164,7 @@ setupGLOrthoView(float scrWidth, float scrHeight)
 
     mat4 modelview = MAT4ORTHO(scrWidth, scrHeight);
     // todo: apply cam euler to uniform
-    //mat4 Perspective = MAT4PERSPECTIVE(1, -2.0,  -viewHeight/2, viewHeight/2, -viewWidth/2, viewWidth/2);
+//    mat4 Perspective = MAT4PERSPECTIVE(1, -2.0,  -viewHeight/2, viewHeight/2, -viewWidth/2, viewWidth/2);
     mat4 Perspective = MAT4P1(scrWidth, scrHeight);
 
     (*Pointer).f = modelview;
@@ -222,6 +185,17 @@ setupGLTextureView(void)
 {
     GLfloat rot[] = {0, 1, 1, 0};
     glUniformMatrix2fv(uniformTxform, 1, GL_FALSE, &rot[0]);
+
+    assert(glGetError() == 0);
+}
+
+static void
+setupGLTextureViewFontmap(void)
+{
+    // todo: call done() to restore model matrix pop cur + push
+    GLfloat rot[] = {1, 0, 0, 1};
+    glUniformMatrix2fv(uniformTxform, 1, GL_FALSE, &rot[0]);
+
 }
 
 static void
@@ -230,45 +204,6 @@ setupGLTextureViewDone(void)
     // restore
     GLfloat rot[] = {1, 0, 0, 1};
     glUniformMatrix2fv(uniformTxform, 1, GL_FALSE, &rot[0]);
-}
-
-static void
-setupGLTextureViewFontmap(void)
-{
-//    GLfloat rot[] = {0, 1, -1, 0};
-//    glUniformMatrix2fv(uniformTxform, 1, GL_FALSE, &rot[0]);
-    
-    /*
-     * 0,0 starts in center of view
-     * remember: matrix stack is applied in-reverse!
-     */
-    // push ( GL_ARRAY_BUFFER should NOT be bound by calling xxxxDone()
-    
-    glBindBuffer(GL_ARRAY_BUFFER, BufferName[BUFFERNAME_VTX]);
-    glBindBuffer(GL_UNIFORM_BUFFER, BufferName[BUFFERNAME_UTX]);
-    glBindBufferBase(GL_UNIFORM_BUFFER, VERTXATTRIB_XFORM, BufferName[BUFFERNAME_UTX]);
-    glBindVertexArray(VAONames[VERTXATTRIB_XFORM]);
-    
-    mat4u* Pointer = (mat4u*) glMapBufferRange(GL_UNIFORM_BUFFER, 0, sizeof(mat4u), GL_MAP_WRITE_BIT | GL_MAP_INVALIDATE_BUFFER_BIT);
-    assert(Pointer);
-
-    mat4 modelview = MAT4ORTHO(viewWidth, viewHeight);
-    // todo: apply cam euler to uniform
-    //mat4 Perspective = MAT4PERSPECTIVE(1, -2.0,  -viewHeight/2, viewHeight/2, -viewWidth/2, viewWidth/2);
-    mat4 Perspective = MAT4P1(viewWidth, viewHeight);
-
-    (*Pointer).f = modelview;
-    (*Pointer).p = Perspective;
-    
-    // todo: call done() to restore model matrix pop cur + push
-}
-
-static void
-setupGLTextureViewFontmapDone(void)
-{
-    setupGLModelViewDone();
-    // restore
-    //setupGLModelView(viewWidth, viewHeight);
 }
 
 int
@@ -298,12 +233,8 @@ bindTexture(unsigned int tex_id)
     return 0;
 }
 
-static gameGraphics_drawState2d drawText_ds;
-
 void drawText(char *str, float x, float y, float scale)
 {
-    float screenWidth = viewWidth;
-    float screenHeight = viewHeight;
     unsigned long len = strlen(str);
     float fscreenwidth = /*8*/ gameInterfaceControls.textWidth * scale;
     float fscreenheight = /*12*/ gameInterfaceControls.textHeight * scale;
@@ -332,6 +263,7 @@ void drawText(char *str, float x, float y, float scale)
     float line = 0;
 
     int j = 0;
+
     for(int i = 0; i < len; i++)
     {
         if(str[i] == '\n')
@@ -410,8 +342,8 @@ void drawText(char *str, float x, float y, float scale)
         ds->texcoords[C++] = tU;
         ds->texcoords[C++] = tV;
     
-        r.x = y + line * fscreenwidth;//fstrwidth - x - j*fscreenwidth;
-        r.y = x - j*fscreenwidth;//y + line*fscreenheight;
+        r.x = y - line * fscreenheight;//fstrwidth - x - j*fscreenwidth;
+        r.y = fstrwidth - x - j*fscreenwidth;//y + line*fscreenheight;
         r.xw = fscreenheight * scalechar;
         r.yw = fscreenwidth * scalechar;
         
@@ -445,7 +377,7 @@ void drawText(char *str, float x, float y, float scale)
 
     glDisable(GL_BLEND);
 
-    setupGLTextureViewFontmapDone();  // restore for return to drawControls
+    setupGLTextureViewDone();  // restore for return to drawControls
 }
 
 static gameGraphics_drawState2d drawRadar_ds;
@@ -818,7 +750,7 @@ void drawControls(void)
     float screenWidth = viewWidth;
     float screenHeight = viewHeight;
     int tex_id_controls = 1;
-    float z = -2;
+    float z = -2.0;
     static game_timeval_t blink_time_last = 0;
     int ti;
     drawSubElement subElements[64];
@@ -834,11 +766,10 @@ void drawControls(void)
         controlRect r;
         subElementsN = 0;
         int needTpop = 0;
-        
-        glClear(GL_DEPTH_BUFFER_BIT);
 
-        setupGLTextureViewFontmap();
-        
+        setupGLTextureView();
+        setupGLOrthoView(screenWidth, screenHeight);
+
         GL_ERROR_ASSERT();
 
         // enable alpha-blending
@@ -1022,7 +953,7 @@ void drawControls(void)
                 ds->tex_id = subElements[j].tex_id;
 
                 drawState2dSet(ds);
-                drawState2dDraw();
+                drawState2dDraw();  // sub
             }
         }
 
@@ -1044,9 +975,10 @@ void drawControls(void)
         
         GL_ERROR_ASSERT();
 
+        setupGLModelViewDone();
         glDisable(GL_BLEND);
-        setupGLTextureViewFontmapDone(); // also calls setupGLModelViewDone
-        
+        setupGLTextureViewDone(); // also calls setupGLModelViewDone
+
         GL_ERROR_ASSERT();
 
         if(controls[i]->visible &&

@@ -469,14 +469,25 @@ int touchStateTouchCount = 0;
 
 CGPoint touchPointInView(UITouch* t, UIView* v)
 {
+    // remap view touch to game touch relativce to gameInterface.c
     CGPoint p;
     
-    float vh = [v bounds].size.width;
-    float vw = [v bounds].size.height;
-    
-    p.y = ((vh - [t locationInView:v].y) / vh) * vw;
-    p.x = ([t locationInView:v].x / vw) * vh;
-    
+    float vw = [v bounds].size.width;
+    float vh = [v bounds].size.height;
+
+    p.y = ([t locationInView:v].x);
+    p.x = (vw-[t locationInView:v].y);
+
+    /*
+     CGPoint p;
+
+     float vh = [v bounds].size.width;
+     float vw = [v bounds].size.height;
+
+     p.y = ((vh - [t locationInView:v].y) / vh) * vw;
+     p.x = ([t locationInView:v].x / vw) * vh;
+     */
+
     return p;
 }
 
