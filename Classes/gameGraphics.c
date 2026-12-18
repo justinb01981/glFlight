@@ -131,8 +131,9 @@ setupGLModelView(float scrWidth, float scrHeight)
     assert(Pointer);
 
     mat4 modelview = MAT4TRANSLATE(-gameCamera_getX(), -gameCamera_getY(), -gameCamera_getZ());   // camera
-    
-    mat4 alpha = MAT4ROTZ(gameCamera_getEulerAlpha()), beta = MAT4ROTX(gameCamera_getEulerBeta()), gamma = MAT4ROTZ(gameCamera_getEulerGamma());
+
+    // todo: inverted
+    mat4 alpha = MAT4ROTZ(-gameCamera_getEulerAlpha()), beta = MAT4ROTX(-gameCamera_getEulerBeta()), gamma = MAT4ROTZ(-gameCamera_getEulerGamma());
         
     MAT4MUL_inplace(modelview, alpha);
     MAT4MUL_inplace(modelview, beta);
@@ -1132,8 +1133,6 @@ drawElem(WorldElem* pElem)
 
     if(pElem->type == MODEL_SPRITE)
     {
-        return;
-        
         drawElemBatch();
 
         // draw billboards
@@ -1682,8 +1681,6 @@ static gameGraphics_drawState2d drawBillboard_ds;
 void
 drawBillboard(WorldElem* pElem)
 {
-    return ;
-    
     float x = pElem->physics.ptr->x;
     float y = pElem->physics.ptr->y;
     float z = pElem->physics.ptr->z;
