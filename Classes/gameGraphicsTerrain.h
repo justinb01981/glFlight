@@ -188,7 +188,7 @@ void terrainBuild(void) {
 
     float R = TRAD;
     float X = STRIDE;
-    float width = gWorld->bound_radius * 2;
+    float width = gWorld->bound_radius * 3;
 
     float col = -gWorld->bound_radius ; //my_ship_x - width/2;
     float row = -gWorld->bound_radius ; //my_ship_z - width/2;
