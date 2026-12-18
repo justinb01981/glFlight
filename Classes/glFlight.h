@@ -9,7 +9,7 @@
 #ifndef gl_flight_glFlight_h
 #define gl_flight_glFlight_h
 
-#include "WorldElem.h"
+#include "worldElem.h"
 
 extern int world_inited;
 extern int game_paused;

@@ -90,12 +90,12 @@ S,0,0,0,            \
 }
 
 
-/* 0,0 in top left of landscape screen */
- #define MAT4P1(w, h) \
+/* remap origin to 0,0 in top left of landscape screen */
+ #define MAT4LANDSCAPE(w, h) \
  {                   \
  0.0,            2.0,                0.0,        0.0,            \
  -2.0,            0.0,               0.0,        0,            \
- 0.0,             0.0,                0.0,        1.0,           \
+ 0.0,             0.0,               0.0,        1.0,           \
  1.0,            -1.0,                0.0,        0.0             \
  }
  

@@ -475,8 +475,8 @@ CGPoint touchPointInView(UITouch* t, UIView* v)
     float vw = [v bounds].size.width;
     float vh = [v bounds].size.height;
 
-    p.y = ([t locationInView:v].x);
-    p.x = (vw-[t locationInView:v].y);
+    p.y = ([t locationInView:v].x/vw) * (viewHeight);
+    p.x = viewWidth - ([t locationInView:v].y/vh) * (viewWidth);
 
     /*
      CGPoint p;
