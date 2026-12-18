@@ -165,7 +165,7 @@ setupGLOrthoView(float scrWidth, float scrHeight)
     mat4 modelview = MAT4ORTHO(scrWidth, scrHeight);
     // todo: apply cam euler to uniform
 //    mat4 Perspective = MAT4PERSPECTIVE(1, -2.0,  -viewHeight/2, viewHeight/2, -viewWidth/2, viewWidth/2);
-    mat4 Perspective = MAT4P1(scrWidth, scrHeight);
+    mat4 Perspective = MAT4LANDSCAPE(scrWidth, scrHeight);
 
     (*Pointer).f = modelview;
     (*Pointer).p = Perspective;
@@ -244,13 +244,14 @@ void drawText(char *str, float x, float y, float scale)
     float fmapheight = 512; // height of the font bitmap
     float rows = 6.0;
     float cols = 10.0;
-    float z = -1.0;
+    float z = -1.0;    // always drawn atop controls
     int maxLines = 20;
     gameGraphics_drawState2d *ds = &drawText_ds;
 
     controlRect r;
 
     setupGLTextureViewFontmap();
+    glDisable(GL_DEPTH_TEST);
 
 //    float m = /*480 / gameInterfaceControls.interfaceWidth*/ 0.85;
 //    fscreenwidth *= m;
@@ -342,8 +343,8 @@ void drawText(char *str, float x, float y, float scale)
         ds->texcoords[C++] = tU;
         ds->texcoords[C++] = tV;
     
-        r.x = y - line * fscreenheight;//fstrwidth - x - j*fscreenwidth;
-        r.y = fstrwidth - x - j*fscreenwidth;//y + line*fscreenheight;
+        r.x = y - line * fscreenheight * scalechar;
+        r.y = viewHeight - x - (j)*fscreenwidth;
         r.xw = fscreenheight * scalechar;
         r.yw = fscreenwidth * scalechar;
         
@@ -376,6 +377,8 @@ void drawText(char *str, float x, float y, float scale)
     }
 
     glDisable(GL_BLEND);
+    
+    glEnable(GL_DEPTH_TEST);
 
     setupGLTextureViewDone();  // restore for return to drawControls
 }
@@ -386,7 +389,7 @@ int drawRadar(void)
 {
     float screenWidth = viewWidth;
     float screenHeight = viewHeight;
-    float z = -2;
+    float z = -1;
     gameGraphics_drawState2d *ds = &drawRadar_ds;
     int i;
     int minimal_overlay = 1;
@@ -750,7 +753,7 @@ void drawControls(void)
     float screenWidth = viewWidth;
     float screenHeight = viewHeight;
     int tex_id_controls = 1;
-    float z = -2.0;
+    float z = -1;
     static game_timeval_t blink_time_last = 0;
     int ti;
     drawSubElement subElements[64];
@@ -1028,8 +1031,8 @@ void drawControls(void)
             {
                 float Tw = gameInterfaceControls.textWidth * textLineW;
                 float Th = gameInterfaceControls.textHeight * textLineN;
-                float Ox = controls[i]->x + controls[i]->xw - (controls[i]->xw-Th)/2;
-                float Oy = (controls[i]->y + (controls[i]->yw/2)) - (Tw/2);
+                float Oy = controls[i]->x + controls[i]->xw - (controls[i]->xw-Th)/2;
+                float Ox = (controls[i]->y + (controls[i]->yw/2)) - (Tw/2);
                 if(controls[i]->text_align_topleft)
                 {
                     Ox = controls[i]->x + controls[i]->xw - gameInterfaceControls.textHeight;
