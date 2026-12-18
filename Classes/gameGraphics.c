@@ -779,6 +779,8 @@ void drawControls(void)
         // enable alpha-blending
         glEnable(GL_BLEND);
         glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+        
+        glDisable(GL_DEPTH_TEST);
 
         r = *controls[i];
         tex_id_controls = controls[i]->tex_id;
@@ -981,6 +983,7 @@ void drawControls(void)
 
         setupGLModelViewDone();
         glDisable(GL_BLEND);
+        glEnable(GL_DEPTH_TEST);
         setupGLTextureViewDone(); // also calls setupGLModelViewDone
 
         GL_ERROR_ASSERT();

@@ -680,10 +680,6 @@ gameInterfaceHandleTouchBegin(float x, float y)
     // update what controls are visible based on menu conditions
     gameInterfaceControls.fireRect2.visible = 0;
 
-    // DEBUG REMOVE THIS
-    gameInterfaceControls.trim.x = x;
-    gameInterfaceControls.trim.y = y;
-
     if(fireAction == ACTION_SHOOT_BLOCK ||
        fireAction == ACTION_BLOCK_TEXTURE ||
        fireAction == ACTION_DROP_BLOCK ||
