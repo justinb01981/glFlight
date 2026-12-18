@@ -972,12 +972,6 @@ void drawControls(void)
 
             strcpy(controls[i]->text, menuBuf);
         }
-
-//        if(needTpop) //(controls[i] == &gameInterfaceControls.trim && controls[i]->visible)
-//        {
-//            glMatrixMode(GL_TEXTURE);
-//            glPopMatrix();
-//        }
         
         GL_ERROR_ASSERT();
 
@@ -1578,24 +1572,6 @@ drawBackgroundCore(void)
 {
     if(!bgData) return;
 
-//    glMatrixMode(GL_TEXTURE);
-//    glPushMatrix();
-//    glLoadIdentity();
-//
-//    glMatrixMode(GL_MODELVIEW);
-//    glPushMatrix();
-//    glLoadIdentity();
-//
-//    glOrthof(-1, 1,
-//             -1, 1,
-//             1, -1);
-//
-//    glRotatef(RADIANS_TO_DEGREES(gameCamera_getEulerGamma()), 0, 0, 1);
-//    // X'
-//    glRotatef(RADIANS_TO_DEGREES(gameCamera_getEulerBeta()), 1, 0, 0);
-//    // Z
-//    glRotatef(RADIANS_TO_DEGREES(gameCamera_getEulerAlpha()), 0, 0, 1);
-
     glPrepareShaderAttributesVertices(bgData->coords, bgData->n_indices*3);
     glPrepareShaderAttributesTexUV(bgData->texcoords, bgData->n_indices*2);
 
@@ -1604,11 +1580,6 @@ drawBackgroundCore(void)
     /*glDrawElements(GL_TRIANGLES, bgData->n_indices,
                    index_type_enum, bgData->indices);*/
     glPrepareShaderAttributesDraw(bgData->indices, bgData->n_indices);
-
-//    glPopMatrix();
-//
-//    glMatrixMode(GL_TEXTURE);
-//    glPopMatrix();
 }
 
 void drawBackground(void)
