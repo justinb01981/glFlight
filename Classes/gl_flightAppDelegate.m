@@ -101,7 +101,7 @@ void glFlightInit(glFlightGLKViewController* viewController, CGSize viewSize)
     gameMapSetMap(initial_map);
 
     console_write("Welcome to "GAMETITLE" %s\n"
-                  "^Dhttp://www.domain17.net/d0gf1ght^D\n\n",
+                  "http://www.domain17.net/d0gf1ght\n",
                   [[[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleShortVersionString"] UTF8String]);
     
     gameInterfaceInit(viewWidth, viewHeight);
