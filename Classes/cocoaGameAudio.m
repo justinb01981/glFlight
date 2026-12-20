@@ -262,8 +262,6 @@ int playSound = 1;
         maxMessagesProcessed--;
     }
     
-    gameAudioUnlock();
-    
     for(int i = 0; i < msgListLen; i++)
     {
         NSString* str = [[NSString alloc] initWithUTF8String:msgList[i].str];
@@ -279,20 +277,28 @@ int playSound = 1;
         
         [str release];
     }
+    
+    gameAudioUnlock();
 }
 
 - (void)audioPlayerDidFinishPlaying:(AVAudioPlayer *)player successfully:(BOOL)flag;
 {
+    gameAudioLock();
+    
     if(audioPlayersPreloaded.clone)
     {
         [player release];
     }
     audioPlayersPreloaded.available++;
+    gameAudioUnlock();
+    
 }
 
 - (void)audioPlayerEndInterruption:(AVAudioPlayer *)player withFlags:(NSUInteger)flags
 {
+    gameAudioLock();
     [player play];
+    gameAudioUnlock();
 }
 
 @end

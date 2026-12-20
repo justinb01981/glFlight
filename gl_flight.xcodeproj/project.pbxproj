@@ -205,7 +205,6 @@
 		D0DB605C2B619FE600CFBF1C /* PurchaseManager.m in Sources */ = {isa = PBXBuildFile; fileRef = D0DB605B2B619FE600CFBF1C /* PurchaseManager.m */; };
 		D0DB605D2B619FE600CFBF1C /* PurchaseManager.m in Sources */ = {isa = PBXBuildFile; fileRef = D0DB605B2B619FE600CFBF1C /* PurchaseManager.m */; };
 		D0DD22E7182A0C5200A51D34 /* texture49.bmp in Resources */ = {isa = PBXBuildFile; fileRef = D0DD22E6182A0C5200A51D34 /* texture49.bmp */; };
-		D0EC727F2CA4B51C00B0D40A /* Pods_gl_flight.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E9EB3FB0B47BB3AAF50651D8 /* Pods_gl_flight.framework */; };
 		D0EC72842CA4B73600B0D40A /* texture50.bmp in Resources */ = {isa = PBXBuildFile; fileRef = D07B356518527FE200900D60 /* texture50.bmp */; };
 		D0EC72852CA4B73600B0D40A /* Shader.fsh in Resources */ = {isa = PBXBuildFile; fileRef = 2514C27910084DCA00A42282 /* Shader.fsh */; };
 		D0EC72862CA4B73600B0D40A /* texture110.bmp in Resources */ = {isa = PBXBuildFile; fileRef = D09A5F3A208172D8009F9618 /* texture110.bmp */; };
@@ -413,8 +412,6 @@
 		D0EC73542CA4B73600B0D40A /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D0AD4F6516D6F11600664895 /* AVFoundation.framework */; };
 		D0EC73552CA4B73600B0D40A /* GLKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D05AEDA121FD5DE300692833 /* GLKit.framework */; };
 		D0EC73562CA4B73600B0D40A /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D0BCBFB0175FE67F00003168 /* AudioToolbox.framework */; };
-		D0EC73572CA4B73600B0D40A /* Pods_gl_flight.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E9EB3FB0B47BB3AAF50651D8 /* Pods_gl_flight.framework */; };
-		D0EC73582CA4B73600B0D40A /* Pods_gl_flight.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E9EB3FB0B47BB3AAF50651D8 /* Pods_gl_flight.framework */; };
 		D0EC73612CA4BB0A00B0D40A /* texture117.bmp in Resources */ = {isa = PBXBuildFile; fileRef = D0EC73602CA4BB0A00B0D40A /* texture117.bmp */; };
 		D0EC73622CA4BB0A00B0D40A /* texture117.bmp in Resources */ = {isa = PBXBuildFile; fileRef = D0EC73602CA4BB0A00B0D40A /* texture117.bmp */; };
 		D0EC73632CA4BB0A00B0D40A /* texture117.bmp in Resources */ = {isa = PBXBuildFile; fileRef = D0EC73602CA4BB0A00B0D40A /* texture117.bmp */; };
@@ -641,6 +638,7 @@
 		D0FE6D0B1859C6C3007D67CF /* texture54.bmp in Resources */ = {isa = PBXBuildFile; fileRef = D0FE6D0A1859C6C3007D67CF /* texture54.bmp */; };
 		D0FE6D0D1859C871007D67CF /* texture55.bmp in Resources */ = {isa = PBXBuildFile; fileRef = D0FE6D0C1859C871007D67CF /* texture55.bmp */; };
 		D0FE6D0F1859C97B007D67CF /* texture56.bmp in Resources */ = {isa = PBXBuildFile; fileRef = D0FE6D0E1859C97B007D67CF /* texture56.bmp */; };
+		F63B39F32FC3CE95BE338907 /* Pods_gl_flight.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E9EB3FB0B47BB3AAF50651D8 /* Pods_gl_flight.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -667,7 +665,6 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		08104D2FDA5F6DF1DE37E876 /* Pods-gl_flight.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-gl_flight.release.xcconfig"; path = "Target Support Files/Pods-gl_flight/Pods-gl_flight.release.xcconfig"; sourceTree = "<group>"; };
 		1D30AB110D05D00D00671497 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		1D3623240D0F684500981E51 /* gl_flightAppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = gl_flightAppDelegate.h; sourceTree = "<group>"; };
 		1D3623250D0F684500981E51 /* gl_flightAppDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = gl_flightAppDelegate.m; sourceTree = "<group>"; };
@@ -680,7 +677,6 @@
 		28FD15070DC6FC5B0079059D /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
 		29B97316FDCFA39411CA2CEA /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
 		32CA4F630368D1EE00C91783 /* gl_flight_Prefix.pch */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = gl_flight_Prefix.pch; sourceTree = "<group>"; };
-		63B6B5347A025D149BD2A158 /* Pods-gl_flight.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-gl_flight.debug.xcconfig"; path = "Target Support Files/Pods-gl_flight/Pods-gl_flight.debug.xcconfig"; sourceTree = "<group>"; };
 		6D07DE3A15F7FC830048129B /* gameShip.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = gameShip.h; sourceTree = "<group>"; };
 		6D07DE3C15F7FCA00048129B /* gameShip.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = gameShip.c; sourceTree = "<group>"; };
 		6D1073221585CAE0006B6499 /* texture0.bmp */ = {isa = PBXFileReference; lastKnownFileType = image.bmp; path = texture0.bmp; sourceTree = "<group>"; };
@@ -744,6 +740,8 @@
 		6DF655DE15E6D0000015D5DF /* gameCamera.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = gameCamera.h; sourceTree = "<group>"; };
 		6DF655E315EAB3EE0015D5DF /* texture8.bmp */ = {isa = PBXFileReference; lastKnownFileType = image.bmp; path = texture8.bmp; sourceTree = "<group>"; };
 		8D1107310486CEB800E47090 /* gl_flight-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "gl_flight-Info.plist"; plistStructureDefinitionIdentifier = "com.apple.xcode.plist.structure-definition.iphone.info-plist"; sourceTree = "<group>"; };
+		98490D4FA606EF496E07A3A2 /* Pods-gl_flight.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-gl_flight.release.xcconfig"; path = "Target Support Files/Pods-gl_flight/Pods-gl_flight.release.xcconfig"; sourceTree = "<group>"; };
+		C044D914A01623430939452A /* Pods-gl_flight.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-gl_flight.debug.xcconfig"; path = "Target Support Files/Pods-gl_flight/Pods-gl_flight.debug.xcconfig"; sourceTree = "<group>"; };
 		D0017FC41C62B524003F0368 /* texture95.bmp */ = {isa = PBXFileReference; lastKnownFileType = image.bmp; path = texture95.bmp; sourceTree = "<group>"; };
 		D0017FC61C62B9D4003F0368 /* texture96.bmp */ = {isa = PBXFileReference; lastKnownFileType = image.bmp; path = texture96.bmp; sourceTree = "<group>"; };
 		D00D78C919FB18EC00E701B9 /* flyby.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = flyby.wav; sourceTree = "<group>"; };
@@ -962,6 +960,7 @@
 				D0BCBFB1175FE67F00003168 /* AudioToolbox.framework in Frameworks */,
 				33221E9D09B09FE71F1A54FD /* Pods_gl_flight.framework in Frameworks */,
 				0CDF3DC60F70ABC3D3E72489 /* Pods_gl_flight.framework in Frameworks */,
+				F63B39F32FC3CE95BE338907 /* Pods_gl_flight.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -977,8 +976,6 @@
 				D0EC73542CA4B73600B0D40A /* AVFoundation.framework in Frameworks */,
 				D0EC73552CA4B73600B0D40A /* GLKit.framework in Frameworks */,
 				D0EC73562CA4B73600B0D40A /* AudioToolbox.framework in Frameworks */,
-				D0EC73572CA4B73600B0D40A /* Pods_gl_flight.framework in Frameworks */,
-				D0EC73582CA4B73600B0D40A /* Pods_gl_flight.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -986,7 +983,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				D0EC727F2CA4B51C00B0D40A /* Pods_gl_flight.framework in Frameworks */,
 				D0F4D9C52B1568B500948122 /* Foundation.framework in Frameworks */,
 				D0F4D9C62B1568B500948122 /* UIKit.framework in Frameworks */,
 				D0F4D9C72B1568B500948122 /* OpenGLES.framework in Frameworks */,
@@ -1113,7 +1109,7 @@
 			name = Shaders;
 			sourceTree = "<group>";
 		};
-		29B97314FDCFA39411CA2CEA /* CustomTemplate */ = {
+		29B97314FDCFA39411CA2CEA = {
 			isa = PBXGroup;
 			children = (
 				D057FE902EDBBB6100AFD84E /* gl_flight_debug.entitlements */,
@@ -1335,8 +1331,8 @@
 		74F616FCD7F17E3E4335D3CC /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				63B6B5347A025D149BD2A158 /* Pods-gl_flight.debug.xcconfig */,
-				08104D2FDA5F6DF1DE37E876 /* Pods-gl_flight.release.xcconfig */,
+				C044D914A01623430939452A /* Pods-gl_flight.debug.xcconfig */,
+				98490D4FA606EF496E07A3A2 /* Pods-gl_flight.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -1394,13 +1390,11 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = D0EC735B2CA4B73600B0D40A /* Build configuration list for PBXNativeTarget "gl_flight_exper" */;
 			buildPhases = (
-				D0EC72822CA4B73600B0D40A /* [CP] Check Pods Manifest.lock */,
 				D0EC72832CA4B73600B0D40A /* Resources */,
 				D0EC732B2CA4B73600B0D40A /* Run Script (convert models) */,
 				D0EC732C2CA4B73600B0D40A /* Sources */,
 				D0EC734E2CA4B73600B0D40A /* Frameworks */,
 				D0EC73592CA4B73600B0D40A /* Embed Frameworks */,
-				D0EC735A2CA4B73600B0D40A /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -1462,7 +1456,7 @@
 				French,
 				German,
 			);
-			mainGroup = 29B97314FDCFA39411CA2CEA /* CustomTemplate */;
+			mainGroup = 29B97314FDCFA39411CA2CEA;
 			productRefGroup = 19C28FACFE9D520D11CA2CBB /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -2073,28 +2067,6 @@
 			shellPath = /bin/sh;
 			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\npython3 tools/objconvert.py newship models/newship.obj > Classes/model_newship.h;\npython3 tools/objconvert.py building2 models/building2.obj > Classes/building2_model.h;\npython3 tools/objconvert.py building3 models/building3.obj > Classes/building3_model.h;\n";
 		};
-		D0EC72822CA4B73600B0D40A /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-gl_flight-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
 		D0EC732B2CA4B73600B0D40A /* Run Script (convert models) */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -2112,34 +2084,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\npython3 tools/objconvert.py newship models/newship.obj > Classes/model_newship.h;\npython3 tools/objconvert.py building2 models/building2.obj > Classes/building2_model.h;\npython3 tools/objconvert.py building3 models/building3.obj > Classes/building3_model.h;\n";
-		};
-		D0EC735A2CA4B73600B0D40A /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-gl_flight/Pods-gl_flight-frameworks.sh",
-				"${BUILT_PRODUCTS_DIR}/FirebaseCore/FirebaseCore.framework",
-				"${BUILT_PRODUCTS_DIR}/FirebaseCoreInternal/FirebaseCoreInternal.framework",
-				"${BUILT_PRODUCTS_DIR}/FirebaseInstallations/FirebaseInstallations.framework",
-				"${BUILT_PRODUCTS_DIR}/GoogleUtilities/GoogleUtilities.framework",
-				"${BUILT_PRODUCTS_DIR}/PromisesObjC/FBLPromises.framework",
-				"${BUILT_PRODUCTS_DIR}/nanopb/nanopb.framework",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputPaths = (
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FirebaseCore.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FirebaseCoreInternal.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FirebaseInstallations.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/GoogleUtilities.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBLPromises.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/nanopb.framework",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-gl_flight/Pods-gl_flight-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
 		};
 		D0F4D9A12B1568B500948122 /* Run Script (convert models) */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -2287,7 +2231,7 @@
 /* Begin XCBuildConfiguration section */
 		1D6058940D05DD3E006BFB54 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 63B6B5347A025D149BD2A158 /* Pods-gl_flight.debug.xcconfig */;
+			baseConfigurationReference = C044D914A01623430939452A /* Pods-gl_flight.debug.xcconfig */;
 			buildSettings = {
 				ARCHS = "$(ARCHS_STANDARD)";
 				ASSETCATALOG_COMPILER_APPICON_NAME = shipicon;
@@ -2326,7 +2270,7 @@
 		};
 		1D6058950D05DD3E006BFB54 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 08104D2FDA5F6DF1DE37E876 /* Pods-gl_flight.release.xcconfig */;
+			baseConfigurationReference = 98490D4FA606EF496E07A3A2 /* Pods-gl_flight.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = shipicon;
 				CLANG_ENABLE_OBJC_WEAK = YES;
@@ -2466,7 +2410,6 @@
 		};
 		D0EC735C2CA4B73600B0D40A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 63B6B5347A025D149BD2A158 /* Pods-gl_flight.debug.xcconfig */;
 			buildSettings = {
 				ARCHS = "$(ARCHS_STANDARD)";
 				ASSETCATALOG_COMPILER_APPICON_NAME = shipiconspacecombat;
@@ -2504,7 +2447,6 @@
 		};
 		D0EC735D2CA4B73600B0D40A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 08104D2FDA5F6DF1DE37E876 /* Pods-gl_flight.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = shipiconspacecombat;
 				CLANG_ENABLE_OBJC_WEAK = YES;

@@ -107,10 +107,8 @@ gameAudioPlaySoundAtLocationWithRate(const char* filename, float volumescale, fl
     
     if(vol_distance < vol_distance_max)
     {
-        float r = (sizeof(vol_c)/sizeof(float));
-        float idx = round(v * r);
-        
-        float vol = vol_c[(int) idx];
+        int x = sizeof(vol_c)/sizeof(float) * v;
+        float vol = vol_c[x];
         
         if(vol > 0 && vol < 1.0)
         {
@@ -122,7 +120,7 @@ gameAudioPlaySoundAtLocationWithRate(const char* filename, float volumescale, fl
             cocoaMessageListAdd(&msg, &cocoaMessageAudioList);
             gameAudioUnlock();
             
-            //printf("Playing sound %s with vol:%f and rate %f\n", msg.str, msg.f[0], msg.f[1]);
+            printf("Playing sound %s with vol:%f and rate %f and vol:%f\n", msg.str, msg.f[0], msg.f[1], msg.f[0]);
         }
     }
 }
@@ -131,7 +129,7 @@ void
 gameAudioPlaySoundAtLocationWithDuration(const char* filename, float volumescale, float x, float y, float z, float duration_ms)
 {
 
-    DBPRINTF(("playSound %s at duration %f ms", filename, duration_ms));
+    //DBPRINTF(("playSound %s at duration %f ms", filename, duration_ms));
 
     if(gameAudioMuted) return;
     
@@ -162,7 +160,7 @@ gameAudioPlaySoundAtLocationWithDuration(const char* filename, float volumescale
             cocoaMessageListAdd(&msg, &cocoaMessageAudioList);
             gameAudioUnlock();
             
-            //printf("Playing sound %s with vol:%f and duration:%f\n", msg.str, msg.f[0], msg.f[2]);
+            printf("Playing sound %s with vol:%f and duration:%f\n", msg.str, msg.f[0], msg.f[2]);
         }
     }
 }
