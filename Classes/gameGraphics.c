@@ -198,6 +198,11 @@ setupGLTextureViewFontmap(void)
     glUniformMatrix2fv(uniformTxform, 1, GL_FALSE, &rot[0]);
 
 }
+static void
+setupGLTextureViewRadar(GLfloat rot[2][2])
+{
+    glUniformMatrix2fv(uniformTxform, 1, GL_FALSE, *rot);
+}
 
 static void
 setupGLTextureViewDone(void)
@@ -245,14 +250,13 @@ void drawText(char *str, float x, float y, float scale)
     float fmapheight = 512; // height of the font bitmap
     float rows = 6.0;
     float cols = 10.0;
-    float z = -1.0;    // always drawn atop controls
+    float z = -1;    // always drawn atop controls
     int maxLines = 20;
     gameGraphics_drawState2d *ds = &drawText_ds;
 
     controlRect r;
 
     setupGLTextureViewFontmap();
-    glDisable(GL_DEPTH_TEST);
 
 //    float m = /*480 / gameInterfaceControls.interfaceWidth*/ 0.85;
 //    fscreenwidth *= m;
@@ -344,10 +348,10 @@ void drawText(char *str, float x, float y, float scale)
         ds->texcoords[C++] = tU;
         ds->texcoords[C++] = tV;
     
-        r.x = y - line * fscreenheight * scalechar;
-        r.y = viewHeight - x - (j)*fscreenwidth;
-        r.xw = fscreenheight * scalechar;
+        r.y = viewHeight - x - (j*fscreenwidth);         // horizontal
+        r.x = y - line*fscreenheight*scalechar;  // vertical
         r.yw = fscreenwidth * scalechar;
+        r.xw = fscreenheight * scalechar;
         
         C = 0;
         // 0
@@ -378,8 +382,6 @@ void drawText(char *str, float x, float y, float scale)
     }
 
     glDisable(GL_BLEND);
-    
-    glEnable(GL_DEPTH_TEST);
 
     setupGLTextureViewDone();  // restore for return to drawControls
 }
@@ -763,6 +765,8 @@ void drawControls(void)
     float yphase = 0;
 
     controlRect** controls = gameInterfaceGetControlArray();
+    
+    glDisable(GL_DEPTH_TEST);
 
     int i = 0;
     while(controls[i])
@@ -779,8 +783,6 @@ void drawControls(void)
         // enable alpha-blending
         glEnable(GL_BLEND);
         glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-        
-        glDisable(GL_DEPTH_TEST);
 
         r = *controls[i];
         tex_id_controls = controls[i]->tex_id;
@@ -814,14 +816,23 @@ void drawControls(void)
 
                 trimR = gameShip_calcRoll();
 
-                float m[16] =
+//                float m[16] =
+//                {
+//                    sin(trimR), -cos(trimR), 1, 0, // landscape y-axis
+//                    cos(trimR), sin(trimR), 1, 0,  // landscape x-axis
+//                    0, 0, 1, 0,
+//                    0, 0, 0, 1
+//                };
+                
+                float m[2][2] =
                 {
-                    sin(trimR), -cos(trimR), 1, 0, // landscape y-axis
-                    cos(trimR), sin(trimR), 1, 0,  // landscape x-axis
-                    0, 0, 1, 0,
-                    0, 0, 0, 1
+                    {sin(trimR), -cos(trimR)},
+                    {cos(trimR), sin(trimR)}
                 };
 
+                // temporarily rewrite shader texture matrix to multiply by m
+                setupGLTextureViewRadar(m);
+            
 //                glMatrixMode(GL_TEXTURE);
 //
 //                glPushMatrix();
@@ -836,7 +847,7 @@ void drawControls(void)
             }
             else if(controls[i] == &gameInterfaceControls.radar)
             {
-//                subElementsN = drawControlsRadar(subElements, sizeof(subElements)/sizeof(drawSubElement));
+                subElementsN = drawControlsRadar(subElements, sizeof(subElements)/sizeof(drawSubElement));
             }
             else if(controls[i] == &gameInterfaceControls.fireRect2)
             {
@@ -975,10 +986,9 @@ void drawControls(void)
         
         GL_ERROR_ASSERT();
 
-        setupGLModelViewDone();
+        setupGLTextureViewDone();
+        
         glDisable(GL_BLEND);
-        glEnable(GL_DEPTH_TEST);
-        setupGLTextureViewDone(); // also calls setupGLModelViewDone
 
         GL_ERROR_ASSERT();
 
@@ -1044,9 +1054,13 @@ void drawControls(void)
                          Oy , 1);
             }
         }
+        setupGLModelViewDone();
+        
 
         i++;
     }
+    
+    glEnable(GL_DEPTH_TEST);
 }
 
 void
