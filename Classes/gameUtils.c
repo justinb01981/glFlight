@@ -443,7 +443,7 @@ console_append(char* fmt, ...)
 }
 
 void
-console_write(char* fmt, ...)
+console_write(const char* fmt, ...)
 {
     int append = 0;
     char *msgPtr;

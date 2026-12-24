@@ -76,7 +76,7 @@ void
 vector_cross_product(float a[3], float b[3], float result[3]);
 
 void
-console_write(char* fmt, ...);
+console_write(const char* fmt, ...);
 
 void
 console_clear();
