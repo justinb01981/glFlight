@@ -1987,8 +1987,8 @@ game_run()
             }
             
             gameStateSinglePlayer.enemy_intelligence += gameStateSinglePlayer.rate_enemy_skill_increase;
-            gameStateSinglePlayer.max_enemies += gameStateSinglePlayer.rate_enemy_count_increase;
-            
+            if(gameStateSinglePlayer.max_enemies < PLATFORM_ENEMIES_MAX) gameStateSinglePlayer.max_enemies += gameStateSinglePlayer.rate_enemy_count_increase;
+
             gameStateSinglePlayer.stats.score += gameStateSinglePlayer.rate_point_increase;
             
             caps_found_last = caps_found;
@@ -2699,7 +2699,7 @@ game_elem_setup_missle(WorldElem* x)
 {
     x->stuff.intelligent = 1;
     x->stuff.u.enemy.intelligence = 4.0;
-    x->physics.ptr->friction = 1;
+    x->physics.ptr->friction = 0;
 //    x->bounding_remain = 1;   // this wont work
     x->stuff.u.enemy.changes_target = 0;
     //x->stuff.u.enemy.patrols_no_target_jukes = 1;

@@ -89,6 +89,8 @@ extern void (*glFlightOnPurchase)(void);
 #define PLATFORM_CALIBRATE_COEFF 0.5
 #endif
 
+#define PLATFORM_ENEMIES_MAX 12
+
 #ifdef GAME_NAME_SC95
 #define GAMETITLE "space combat 95"
 #else
@@ -122,7 +124,7 @@ const static float RADAR_MIN_VELOCITY = 1;
 const static float TOW_DISTANCE_MAX = 20;
 const static float TOW_DISTANCE_MIN = -3.0; // hack: work around collision competition when towing
 
-const static float GAME_AI_UPDATE_INTERVAL_MS = 32;
+const static float GAME_AI_UPDATE_INTERVAL_MS = 128;
 const static long GAME_NETWORK_PORT_DEFAULT = 52000;
 
 const static unsigned VISIBLE_TEST_MAX_PERFRAME = 1000;

@@ -453,8 +453,8 @@ object_pursue(float x, float y, float z, float vx, float vy, float vz, WorldElem
 //        float fm = (1.0 + (1.0 / (float) rand_in_range(1, 100)));
         float bulletPredictTime = dist / bulletVel;
         float interceptPredictTime = dist / elem->physics.ptr->velocity;
-        
-        // if not firing, intercept course
+
+        // if not firing, intercept course (missle)
         if(!elem->stuff.u.enemy.fires)
         {
             ax += vx * interceptPredictTime * tc;

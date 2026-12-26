@@ -1032,8 +1032,9 @@ void drawControls(void)
 
                 float scale = 2.0;
                 drawText(displayText,
+                         controls[i]->y + controls[i]->yw*0.5 - (gameInterfaceControls.textWidth * scale * (dl/2)),
                          controls[i]->x + controls[i]->xw+32+gameInterfaceControls.textWidth*2,
-                         controls[i]->y + controls[i]->yw*0.5 - (gameInterfaceControls.textWidth * scale * (dl/2)), scale);
+                         scale);
             }
             else
             {

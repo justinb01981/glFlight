@@ -9,6 +9,8 @@
 #ifndef gl_flight_gameGraphics_h
 #define gl_flight_gameGraphics_h
 
+#include <math.h>
+
 #include "models.h"
 #include "world.h"
 

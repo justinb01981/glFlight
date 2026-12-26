@@ -437,7 +437,7 @@ calibrate_bail:
         targetingReticleElem.scale = 2;
             
         sprintf(statsMessage, "%.0f %.0f  %.0f   %03d %03d\n"
-                "^2^2^C   ^B   ^A    ^P   ^O   ^1^1  %s",
+                "^2^2   ^C   ^B   ^A    ^P   ^O   ^1^1  %s",
                 (pWorldElemMyShip->durability / (float) DURABILITY_PLAYER) * 100.0,
                 (game_ammo_bullets / game_ammo_bullets_max) * 100,
                 game_ammo_missles,
@@ -696,7 +696,7 @@ calibrate_bail:
     count_elems_last = visibleBtreeDrawn;
 #endif
 
-    //drawBillboard(&targetingReticleElem);
+    drawBillboard(&targetingReticleElem);
     drawControls();
     
     GL_ERROR_ASSERT();  // openGL draw begins...

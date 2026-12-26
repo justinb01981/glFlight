@@ -628,7 +628,7 @@ gameDialogScores(void)
     sprintf(gameDialogScoresString, "firewall:%d"
             //"\nSurvival:%d"
             //"\nDefend:%d"
-            "\nDeathmatch:%d"
+            "\nmultiplayer:%d"
 //            "\nTurret:%d\n",
             ,
             gameStateSinglePlayer.high_score[GAME_TYPE_COLLECT]
