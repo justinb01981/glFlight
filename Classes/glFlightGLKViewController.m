@@ -27,12 +27,6 @@ static void fulfillShipPurchase(void) {
 
 }
 
-#pragma mark: globals
-
-
-#pragma mark: render
-
-
 #pragma mark: glFlightGLKViewController
 @implementation glFlightGLKViewController
 {
@@ -94,8 +88,6 @@ static void fulfillShipPurchase(void) {
 
 -(void)startAnimation
 {
-    extern void initGL(void);
-
     initGL();
 
     self.paused = NO;

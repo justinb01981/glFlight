@@ -110,7 +110,7 @@ const static float SPEED_BOOST_FRAMES = 60 * 5;
 extern float C_THRUST;
 extern float C_FRICTION;    
 
-#define C_FRICTION_DEFAULT (0.04)
+#define C_FRICTION_DEFAULT (0.03)
 
 const static int OBJ_LIFETIME_WRECKAGE_FRAMES = 3600;
 

@@ -20,11 +20,13 @@ extern WorldElem* pWorldElemMyShip;
 
 extern void (*glFlightDrawframeHook)(void);
 
-void
-glFlightFrameStage1();
+extern void initGL(void);
 
 void
-glFlightFrameStage2();
+glFlightFrameStage1(void);
+
+void
+glFlightFrameStage2(void);
 
 void
 glFlightCamFix(int elem_id);
